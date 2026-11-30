@@ -1,0 +1,65 @@
+{
+  "targetCount": 1000,
+  "generatedCount": 1000,
+  "uniqueIdsCount": 1000,
+  "duplicatesRemoved": 142,
+  "rejectedCount": 15,
+  "rejectionBreakdown": {
+    "non_food_category": 15
+  },
+  "matchCounts": {
+    "total": 1000,
+    "matched_talabat": 18,
+    "matched_no_talabat": 982,
+    "no_match": 0,
+    "partial": 0,
+    "failed": 0
+  },
+  "coverage": {
+    "withCoords": 1000,
+    "withQatarBounds": 1000,
+    "withAddress": 1000,
+    "withArea": 1000,
+    "withBuilding": 90,
+    "withStreet": 455,
+    "withZone": 49,
+    "withPhone": 972,
+    "withWebsite": 510,
+    "withRating": 999,
+    "withHours": 972,
+    "withPrimaryType": 1000,
+    "withPriceLevel": 0,
+    "avgCompletenessPct": 53
+  },
+  "provider": "serper_maps",
+  "apiCalls": 67,
+  "rawFetched": 1300,
+  "rawKeysObserved": [
+    "address",
+    "bookingLinks",
+    "cid",
+    "description",
+    "fid",
+    "isUnclaimedListing",
+    "latitude",
+    "longitude",
+    "openingHours",
+    "phoneNumber",
+    "placeId",
+    "position",
+    "rating",
+    "ratingCount",
+    "thumbnailUrl",
+    "title",
+    "type",
+    "types",
+    "website"
+  ],
+  "durationMs": 12798,
+  "generatedAt": "2026-11-30T09:32:48.886Z",
+  "files": {
+    "jsonl": "raw_outscraper.jsonl",
+    "json": "output/qatar-restaurants-1000.json",
+    "csv": "output/qatar-restaurants-1000.csv"
+  }
+}

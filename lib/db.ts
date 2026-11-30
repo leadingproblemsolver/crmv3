@@ -68,6 +68,21 @@ export async function upsertPlace(incoming: PlaceUpdate, preferExisting = false)
   return merged
 }
 
+export async function upsertPlacesBatch(updates: PlaceUpdate[], preferExisting = true) {
+  if (!updates.length) return []
+  const db = await getDb()
+  const tx = db.transaction('places', 'readwrite')
+  const results: Place[] = []
+  for (const incoming of updates) {
+    const existing = await tx.store.get(incoming.id)
+    const merged = mergePlace(existing, incoming, preferExisting)
+    await tx.store.put(merged)
+    results.push(merged)
+  }
+  await tx.done
+  return results
+}
+
 export async function updatePlaceFields(id: string, fields: Omit<Partial<Place>, 'id'>) {
   const db = await getDb()
   const tx = db.transaction('places', 'readwrite')

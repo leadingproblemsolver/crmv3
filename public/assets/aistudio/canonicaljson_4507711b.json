@@ -1,0 +1,11 @@
+{
+"identity": ["rowIndex", "id", "restaurantName", "name_en", "name_ar"],
+"category": ["primary_type", "types"],
+"location": ["formatted_address", "addr_building", "addr_street", "addr_zone", "addr_area", "lat", "lng", "google_maps_url"],
+"contact": ["phone", "phone_intl", "website"],
+"google_profile": ["rating", "user_rating_count", "price_level", "price_band", "price_range", "hours", "business_status"],
+"amenities_boolean": ["outdoor_seating", "takeout", "delivery", "dine_in", "curbside_pickup", "allows_dogs", "good_for_children", "good_for_groups", "good_for_watching_sports", "menu_for_children", "restroom", "serves_beer", "serves_cocktails", "serves_coffee", "serves_dessert", "serves_vegetarian", "serves_wine"],
+"amenities_string": ["parking", "payment", "accessibility"],
+"delivery": ["delivery_platforms", "delivery_platforms_urls"],
+"talabat": ["talabat_rating", "talabat_review_count", "talabat_source_url"]
+}

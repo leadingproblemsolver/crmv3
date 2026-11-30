@@ -2,12 +2,19 @@ export type Lang = 'en' | 'ar'
 
 export type DeliveryCountry = 'QA' | 'SA'
 
-export const DELIVERY_PLATFORMS = ['Talabat', 'Snoonu', 'Rafeek', 'Ninja', 'Keeta'] as const
+export const DELIVERY_PLATFORMS = ['Talabat'] as const
 export const DELIVERY_PLATFORMS_BY_COUNTRY = {
-  QA: ['Talabat', 'Snoonu', 'Rafeek', 'Keeta'],
-  SA: ['Talabat', 'Ninja'],
+  QA: ['Talabat'],
+  SA: ['Talabat'],
 } as const
-export const DISCOUNT_PLATFORMS = ['Urban Point', 'MyBook', 'Entertainer'] as const
+export const DISCOUNT_PLATFORMS = [] as const
+
+export type OutscraperScrapeStatus =
+  | 'matched_talabat'
+  | 'matched_no_talabat'
+  | 'no_match'
+  | 'partial'
+  | 'failed'
 
 export interface PlacePhoto {
   name: string
@@ -27,6 +34,8 @@ export interface FailedEntry {
 
 export interface Place {
   id: string
+  rowIndex?: number
+  restaurantName?: string
   name_en?: string
   name_ar?: string
   editorial_summary?: string
@@ -52,13 +61,19 @@ export interface Place {
   rating?: number
   user_rating_count?: number
   delivery_platforms?: string[]
+  delivery_platforms_urls?: string[]
   discount_platforms?: string[]
   talabat_listed?: boolean
   talabat_rating?: number
+  talabat_review_count?: number
   talabat_offers?: string[]
   talabat_delivery_fee?: string | number
   talabat_min_order?: string | number
   talabat_source_url?: string
+  talabat_enrichment_reason?: string
+  talabat_enriched_at?: string
+  scrape_status?: OutscraperScrapeStatus
+  scrape_error?: string
   source?: string
   source_url?: string
   hours?: string[]

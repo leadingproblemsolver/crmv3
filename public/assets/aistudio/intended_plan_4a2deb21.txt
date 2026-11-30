@@ -1,0 +1,81 @@
+Here is the complete step-by-step master roadmap for **AI Agent Rework Audit** (Operational Waste Recovery / SignalOps), aligned strictly with the product contract, build priorities (P0–P7), and architectural invariants.
+
+---
+
+### **Step 0: Core Architecture & Invariant Baseline**
+* **A. Stack & Monorepo Configuration**: Verify Next.js routes, UI components (`components/`), database abstraction (`lib/db.ts`), and Python analysis utilities (`python/gemini_processor.py`).
+* **B. Invariant & Epistemic Rules Enforcement**: Enforce code logic that strictly separates **`OBSERVED` facts** (explicit raw log data) from **`INFERRED` interpretations** (hypothesised causes).
+* **C. Usage Impact Classification**: Set usage impact state to strictly one of three enum values: `MEASURED`, `ESTIMATED`, or `NOT_MEASURABLE`.
+* **D. Data Security & Standardised Failure States**: Enforce file-size/type validation, filename sanitisation, cross-customer data isolation, and handle standard error codes (`unsupported_file`, `malformed_input`, `insufficient_session_evidence`, `no_defensible_recurrence_found`).
+
+---
+
+### **Step 1: Landing Page & Whop Checkout Integration (P0)**
+* **A. Resend × Linear Visual UI**: Build the landing hero page (`app/page.tsx`) focusing on context loss and repeated coding agent work.
+* **B. Synthetic Proof Block**: Render static demo telemetry showing **3 work events scanned, 1 repeated debugging pair detected, and 1,500 duplicated tokens**, explicitly labeled as `"Synthetic demonstration telemetry"`.
+* **C. \$19 Whop Checkout Trigger**: Connect the primary CTA ("Audit My Agent Work — \$19") to Whop payment checkout.
+* **D. Idempotent Webhook Processing**: Implement `/app/api/` webhook endpoint verifying Whop signatures to transition state from `payment_completed` to `intake_pending` idempotently.
+
+---
+
+### **Step 2: Paid-User Intake & Secure Ingestion (P1 & P2)**
+* **A. Access Control Gate**: Ensure only verified paid users (`payment_completed`) can access the intake submission form (`intake_pending` \\(\rightarrow\\) `intake_submitted`).
+* **B. Required Field Collection**: Collect user email, target coding agents (Codex, Claude Code, Cursor, Copilot, etc.), main complaint (context loss, repeated debugging, token waste), and privacy agreement.
+* **C. Session History Ingestion**: Accept sanitized session traces in `.txt`, `.md`, `.json`, `.jsonl`, or `.csv` formats.
+* **D. Pre-parsing Privacy Safeguard**: Validate that uploads are stripped of API keys, credentials, and confidential secrets.
+
+---
+
+### **Step 3: Event Parsing & Normalisation Engine (P3)**
+* **A. File Parsing**: Extract structured data from uploaded trace logs.
+* **B. Canonical Normalisation**: Map log events into standard `work_event` records containing `event_id`, `timestamp`, `tool`, `action_type`, `files_read`, `files_modified`, `token_usage`, `cost_usd`, and `source_provenance`.
+* **C. Episode Segmentation**: Group contiguous sequences of operations into bounded work episodes.
+* **D. Provenance Tracking**: Attach `source_file` and `source_record` line numbers to every normalized event to maintain end-to-end evidence traceability.
+
+---
+
+### **Step 4: Recurrence & Duplication Analysis Engine (P3)**
+* **A. Pattern Comparison**: Compare episode pairs across four required detection dimensions:
+  1. **Repeated work** (materially similar actions across episodes).
+  2. **Repeated file/context loading** (re-reading/reconstructing context).
+  3. **Duplicate debugging/investigation** (repeated hypotheses or searches).
+  4. **Usage duplication** (token/cost overlap).
+* **B. Non-Duplication Guard**: Ensure similarity alone does not trigger duplication findings without evidence.
+* **C. Usage Calculation**: Calculate token impact or flag as `NOT_MEASURABLE` if token telemetry is missing.
+* **D. Finding Object Generation**: Formulate `finding` instances detailing confidence level (`HIGH`, `MEDIUM`, `LOW`), basis, evidence links, and set initial state to `human_review_state: pending`.
+
+---
+
+### **Step 5: Context Recovery Capsule & Audit Generation (P4 & P5)**
+* **A. Context Recovery Capsule Assembly**: Format the markdown capsule with 10 required section headers:
+  * `# Context Recovery Capsule`
+  * `## Objective`
+  * `## Current system state`
+  * `## What has already been investigated`
+  * `## Findings already established`
+  * `## Files/components already inspected`
+  * `## Attempts that failed`
+  * `## Decisions already made`
+  * `## Open questions`
+  * `## Exact next action`
+  * `## Do-not-repeat work`
+* **B. Three Recommendations Engine**: Generate **exactly 3 recommendations**, each formatted as `Observed recurrence → Change → Expected mechanism`.
+* **C. Delivery Artifacts**: Render audit in-app with one-click **"Copy for next agent session"** button and `.md` file download option.
+
+---
+
+### **Step 6: Human Review & Delivery Pipeline (P6)**
+* **A. Reviewer Admin Portal**: Provide an inspection view (`audit_processing` \\(\rightarrow\\) `human_review`) for human oversight of candidate findings.
+* **B. False-Positive Rejection**: Allow human reviewer to reject invalid findings (`confirmed` vs `rejected`) without overwriting verified evidence.
+* **C. Final Audit Delivery**: Mark status as `audit_delivered` and send completed findings to the customer within 24 hours.
+
+---
+
+### **Step 7: Feedback Loop & Analytics (P7)**
+* **A. Post-Delivery Feedback**: Record user response (`repeat`, `stop`, `refund_requested`).
+* **B. Guarantee Enforcement**: Process refunds seamlessly if audit findings fail to provide evidence-backed value.
+* **C. Funnel Event Tracking**: Log key commercial metrics (`landing_view` \\(\rightarrow\\) `checkout_started` \\(\rightarrow\\) `payment_completed` \\(\rightarrow\\) `audit_delivered`).
+
+---
+
+🛠️ I can draft the TypeScript schemas for the **`work_event`** normalization pipeline or the **Whop webhook handler** to start implementing Step 0 and Step 1.

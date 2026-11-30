@@ -10,8 +10,8 @@ import { FailedQueue } from '@/components/failed-queue'
 import { useCollector } from '@/hooks/use-collector'
 import { usePlaces } from '@/hooks/use-places'
 import { API_KEY_STORAGE, config } from '@/lib/config'
-import { clearAllFailures, upsertPlace } from '@/lib/db'
-import type { DeliveryCountry, Place } from '@/lib/types'
+import { clearAllFailures, upsertPlacesBatch } from '@/lib/db'
+import type { DeliveryCountry, PlaceUpdate } from '@/lib/types'
 
 export default function Page() {
   const [apiKey, setApiKey] = useState('')
@@ -34,8 +34,8 @@ export default function Page() {
     setApiKey('')
   }, [])
 
-  const importTalabatPlaces = useCallback(async (incoming: Place[]) => {
-    for (const place of incoming) await upsertPlace(place)
+  const importTalabatPlaces = useCallback(async (incoming: PlaceUpdate[]) => {
+    await upsertPlacesBatch(incoming, true)
     refresh()
   }, [refresh])
 
